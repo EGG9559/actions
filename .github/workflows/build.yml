@@ -12,7 +12,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Compile C++ to EXE
-        run: g++ main.cpp -o app.exe -static
+        run: g++ Compiler_Explorer_Code_0QGAFs.cpp -o app.exe -static -lgdiplus -lcomdlg32 -lshell32 -lole32
 
       - name: Upload EXE Artifact
         uses: actions/upload-artifact@v4
