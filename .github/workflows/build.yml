@@ -11,8 +11,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
       - name: Compile C++ to EXE
-        run: g++ Compiler_Explorer_Code_0QGAFs.cpp -o app.exe -static -lgdiplus -lcomdlg32 -lshell32 -lole32
+        run: cl.exe /EHsc /O2 /MT *.cpp /Fe:app.exe
 
       - name: Upload EXE Artifact
         uses: actions/upload-artifact@v4
