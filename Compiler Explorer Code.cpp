@@ -9,7 +9,7 @@ const int height = 20;
 // Snake head coordinates of snake (x-axis, y-axis)
 int x, y;
 // Food coordinates
-int fruitCordX = width / 2, fruitCordY = height / 2;
+int fruitCordX, fruitCordY;
 // variable to store the score of the player
 int playerScore;
 // Array to store the coordinates of snake tail (x-axis, y-axis)
@@ -28,8 +28,8 @@ void GameInit() {
     sDir = STOP;
     x = width / 2;
     y = height / 2;
-    fruitCordX = width / 2;
-    fruitCordY = height / 2;
+    fruitCordX = rand() % (width - 1);
+    fruitCordY = rand() % (height - 1);
     playerScore = 0;
     snakeTailLen = 0;
 }
@@ -39,7 +39,7 @@ void GameRender(string playerName) {
     cout << string(100, '\n');
     // Creating top walls with '-'
     for (int i = 0; i < width + 2; i++)
-        cout << "\033[K";
+        cout << "-";
     cout << endl;
     for (int i = 0; i < height; i++) {
         for (int j = 0; j <= width; j++) {
@@ -47,9 +47,9 @@ void GameRender(string playerName) {
             if (j == 0 || j == width)
                 cout << "|";
             else if (i == y && j == x)
-                cout << "\033[32mB\033[0m"; // Snake's head
+                cout << "B"; // Snake's head
             else if (i == fruitCordY && j == fruitCordX)
-                cout << "\033[31m#\033[0m"; // Fruit
+                cout << "#"; // Fruit
             else {
                 bool prTail = false;
                 for (int k = 0; k < snakeTailLen; k++) {
@@ -69,7 +69,8 @@ void GameRender(string playerName) {
     for (int i = 0; i < width + 2; i++)
         cout << "-";
     cout << endl;
-    cout << "\033[34m" << playerName << "'s Score: " << playerScore << "\033[0m" << endl;
+    // Display player's score
+    cout << playerName << "'s Score: " << playerScore << endl;
 }
 // Function for updating the game state
 void UpdateGame() {
